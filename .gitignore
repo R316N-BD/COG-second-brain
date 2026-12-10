@@ -12,28 +12,27 @@
 .DS_Store
 Thumbs.db
 
-# Personal Content — NOT ignored by default
-# The update script (cog-update.sh) uses file-by-file extraction, not git merge,
-# so there is no risk of merge conflicts with your personal content.
-# Users who fork COG to a private repo can freely track their content via git.
-#
-# If you are using the PUBLIC upstream repo directly (not a fork), uncomment
-# the lines below to keep your personal content out of git:
-#
-# 00-inbox/*
-# !00-inbox/.gitkeep
-# 01-daily/*
-# !01-daily/.gitkeep
-# 02-personal/*
-# !02-personal/.gitkeep
-# 03-professional/*
-# !03-professional/.gitkeep
-# 04-projects/*
-# !04-projects/.gitkeep
-# 05-knowledge/*
-# !05-knowledge/.gitkeep
-# 06-templates/*
-# !06-templates/.gitkeep
+# Personal content — private by default in this public fork.
+# Ignore rules do not affect already tracked files.
+/00-inbox/*
+!/00-inbox/.gitkeep
+/01-daily/*
+!/01-daily/.gitkeep
+/02-personal/*
+!/02-personal/.gitkeep
+/03-professional/*
+!/03-professional/.gitkeep
+/04-projects/*
+!/04-projects/.gitkeep
+/05-knowledge/*
+!/05-knowledge/.gitkeep
+# Templates may be shared; review custom templates before committing.
+
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
 
 # IDE
 .vscode/
@@ -49,7 +48,8 @@ Thumbs.db
 # Backup files
 *.bak
 *~
-*.backup.* # created by cog-update.sh
+# Created by cog-update.sh
+*.backup.*
 
 # Submission and marketplace tracking (keep private)
 .github/SUBMISSION-CHECKLIST.md

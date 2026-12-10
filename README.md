@@ -26,7 +26,7 @@ graph LR
 
 **1. Clone & enter the repo:**
 ```bash
-git clone https://github.com/huytieu/COG-second-brain.git
+git clone https://github.com/R316N-BD/COG-second-brain.git
 cd COG-second-brain
 ```
 
@@ -44,7 +44,7 @@ cd COG-second-brain
 
 **Or install via [skills.sh](https://skills.sh):**
 ```bash
-npx skills add huytieu/COG-second-brain
+npx skills add R316N-BD/COG-second-brain
 ```
 
 Done — COG is personalized and ready in ~2 minutes. See [SETUP.md](SETUP.md) for optional config (Git sync, iCloud, Obsidian Tasks, etc.).

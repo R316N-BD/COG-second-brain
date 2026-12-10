@@ -7,7 +7,7 @@ Complete step-by-step instructions for setting up your COG (Cognition + Obsidian
 ### What You Need
 
 1. **AI Agent** (choose one or more):
-   - [Claude Code](https://claude.ai/download) - Uses `.claude/skills/` (full 17-skill native surface)
+   - [Claude Code](https://claude.ai/download) - Uses `.claude/skills/` (full native skill surface)
    - [Kiro](https://kiro.dev/) - Uses `.kiro/powers/` (7 core native powers)
    - [Gemini CLI](https://github.com/google-gemini/gemini-cli) - Uses `GEMINI.md` + `.gemini/commands/` (7 core native commands)
    - Any OpenAI-compatible or markdown-reading agent - Uses `AGENTS.md`
@@ -18,9 +18,11 @@ Complete step-by-step instructions for setting up your COG (Cognition + Obsidian
 
 **Step 1: Clone the repo to where you want your second brain**
 ```bash
-git clone https://github.com/huytieu/COG-second-brain.git
+git clone https://github.com/R316N-BD/COG-second-brain.git
 cd COG-second-brain
 ```
+
+**Privacy:** This is a public code fork. Keep personal notes and credentials out of commits. Use a separate private vault or private repository for personal content. Ignore rules do not protect files already tracked by Git; review `git status` and `git ls-files` before pushing.
 
 **Step 2: Open your AI agent and run onboarding**
 

@@ -13,8 +13,27 @@ class ExpansionTests(unittest.TestCase):
 
     def test_catalog_has_all_modules(self):
         rows=expansion.catalog()
-        self.assertEqual(len(rows),20)
-        self.assertEqual(len({r["id"] for r in rows}),20)
+        required = {
+            "headquarters", "floating", "browser", "computer", "voice",
+            "memory", "graph", "documents", "missions", "workflows",
+            "models", "aegis", "studio", "bots", "network", "android",
+            "home", "trading", "genui", "installer", "physique",
+        }
+        self.assertIsInstance(rows, list)
+        identifiers = []
+        for row in rows:
+            self.assertIsInstance(row, dict)
+            for field in ("id", "name", "owner", "status", "route", "detail"):
+                self.assertIn(field, row)
+                self.assertIsInstance(row[field], str)
+                self.assertTrue(row[field].strip(), field)
+            self.assertRegex(row["id"], r"^[a-z][a-z0-9_-]*$")
+            self.assertIn(row["owner"], {"cog", "hermes"})
+            self.assertIn(row["status"], {"existing", "extension", "planned"})
+            identifiers.append(row["id"])
+        self.assertEqual(len(identifiers), len(set(identifiers)), "Duplicate module IDs")
+        self.assertFalse(required - set(identifiers),
+                         f"Missing required modules: {sorted(required - set(identifiers))}")
 
     def test_workflow_dependency_order_and_history(self):
         doc={"name":"Test","nodes":[

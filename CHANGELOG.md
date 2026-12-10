@@ -2,6 +2,13 @@
 
 All notable changes to COG (Cognition + Obsidian + Git) will be documented in this file.
 
+## [3.20.0] - 2026-12-09
+
+Voice captures get a drop convention. A phone app or dictation tool can now add a transcript to the vault without any change to COG, because the convention defines the file name, the frontmatter, and the body. COG still does not transcribe audio.
+
+### Added
+- `RESOLVER.md` section "Voice captures (drop convention)". It defines the file name `voice-YYYY-MM-DD-HHMM-<slug>.md`, the required frontmatter (`captured_at`, `source: mobile-voice`, `duration_sec`, `stt_engine`), optional fields (`location`, `context`), and a plain-text transcript body. It also says which folder a filed capture goes to when it is about one project or is a meeting.
+
 ## [3.19.0] - 2026-12-09
 
 The verifiers now send their verdict to a model from a different vendor. Before this release the README promised a cross-model gate, but `task-verifier` and `integration-verifier` ran on Claude and only a Claude model override was suggested, which keeps the same vendor and the same blind spots.
